@@ -25,7 +25,7 @@ Playwright covers mobile, tablet, and desktop. Add the smallest relevant asserti
 
 For every user request managed as a goal or as an end-to-end feature request, **always finish the handoff by committing and pushing all in-scope changes to a draft pull request** so Cloudflare can deploy a preview branch.
 
-1. Run the relevant checks; for UI work, use `npm run check`, `npm run build`, and `npm run test:ui`.
+1. Run `npm run check`. For UI work also run `npm run build` and then only the Playwright specs for what you changed, because they test the built `dist/`. The pull request workflow runs the full UI suite, so do not repeat it locally.
 2. Stage only files that belong to the request and commit them with a terse summary.
 3. Push the working branch. When starting from `main`, use an `agent/<description>` branch.
 4. Open a draft PR targeting `main`, or update the existing PR for the branch and convert it back to draft when necessary.
